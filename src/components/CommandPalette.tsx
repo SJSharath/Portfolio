@@ -10,6 +10,7 @@ export default function CommandPalette() {
   const prefersReducedMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocused = useRef<HTMLElement | null>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -34,6 +35,9 @@ export default function CommandPalette() {
 
   useEffect(() => {
     if (!open) {
+      // Only restore focus after the palette was actually open, not on first mount.
+      if (!wasOpen.current) return;
+      wasOpen.current = false;
       const returnTarget = previouslyFocused.current?.isConnected
         ? previouslyFocused.current
         : document.querySelector<HTMLElement>(".portfolio-navbar button[aria-controls='mobile-navigation']");
@@ -42,6 +46,7 @@ export default function CommandPalette() {
       return;
     }
 
+    wasOpen.current = true;
     const trapTab = (event: KeyboardEvent) => {
       if (event.key !== "Tab") return;
       const focusable = Array.from(
