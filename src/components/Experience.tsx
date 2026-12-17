@@ -1,64 +1,22 @@
-import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
-import { gsap } from "gsap";
-
 export default function Experience() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-    
-    gsap.fromTo(
-      ".exp-heading",
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-        }
-      }
-    );
-  }, []);
-
   return (
-    <section id="experience" className="py-24 md:py-32 relative" ref={containerRef}>
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="mb-16 max-w-2xl">
-          <h2 className="exp-heading text-sm font-mono text-gold tracking-widest uppercase mb-4">03. Experience</h2>
-          <h3 className="exp-heading text-3xl md:text-5xl font-bold text-foreground">
-            Where I've <span className="text-purple italic font-serif">worked</span>.
-          </h3>
-        </div>
-
-        <div className="max-w-4xl relative">
-          {/* Vertical line */}
-          <div className="absolute left-[20px] top-0 bottom-0 w-px bg-border md:left-1/2 md:-translate-x-1/2" />
-
-          {/* Item 1 */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            className="relative pl-16 md:pl-0 md:w-1/2 md:pr-12 md:text-right mb-12"
-          >
-            {/* Dot */}
-            <div className="absolute left-[15px] md:left-auto md:right-[-5px] top-6 w-[11px] h-[11px] rounded-full bg-gold shadow-[0_0_10px_rgba(212,175,55,0.5)] z-10" />
-            
-            <div className="p-6 rounded-2xl bg-surface border border-border hover:border-gold/30 transition-colors">
-              <div className="text-gold font-mono text-sm mb-2">2023 — Present</div>
-              <h4 className="text-xl font-bold text-foreground">Android Developer Virtual Intern</h4>
-              <div className="text-purple mb-4">Google AICTE EduSkills</div>
-              <p className="text-muted text-sm leading-relaxed">
-                Developed and optimized Android applications utilizing modern architectural patterns. Gained hands-on experience with mobile app lifecycle, UI/UX implementation, and API integration in a professional virtual environment.
-              </p>
-            </div>
-          </motion.div>
-
-          {/* You can add more experience items here following the pattern above, alternating sides using md:ml-auto md:pl-12 for the right side */}
+    <section id="experience" data-nav-theme="dark" className="bg-[#0F0F10] text-white py-24 md:py-32">
+      <div className="editorial-container">
+        <p className="editorial-kicker mb-12">03 / Experience</p>
+        <div className="grid md:grid-cols-[0.28fr_0.72fr] gap-8 border-t border-white/40 pt-6">
+          <p className="editorial-kicker">2023 — Present*</p>
+          <div>
+            <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.025em]">
+              Android Developer Virtual Intern
+            </h2>
+            <p className="mt-3 text-lg">Google AICTE EduSkills</p>
+            <ul className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-3 max-w-3xl text-base">
+              {["Android application development", "Architecture patterns", "Application lifecycle", "UI/UX", "API integration"].map((item) => (
+                <li key={item} className="border-b border-white/25 pb-3">{item}</li>
+              ))}
+            </ul>
+            <p className="mt-8 text-sm opacity-65">* Date range requires verification.</p>
+          </div>
         </div>
       </div>
     </section>

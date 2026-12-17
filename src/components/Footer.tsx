@@ -1,31 +1,24 @@
-import { ArrowUp } from "lucide-react";
-
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
   };
 
   return (
-    <footer className="py-8 border-t border-border bg-background">
-      <div className="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-1 text-lg font-bold tracking-tighter">
-          <span className="text-foreground">Y.</span>
-          <span className="text-gold">S</span>
-          <span className="text-purple">C</span>
-          <span className="text-foreground">R</span>
+    <footer data-nav-theme="dark" className="bg-[#0F0F10] text-white py-10">
+      <div className="editorial-container">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+          <strong>Y. Sharath Chandra Reddy</strong>
+          <a href="mailto:cherryreddy1th@gmail.com">Email</a>
+          <a href="https://github.com/SJSharath" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sharath-chandra-reddy-b4231a2a8/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-        
-        <p className="text-sm text-muted text-center md:text-left">
-          &copy; {new Date().getFullYear()} Y. Sharath Chandra Reddy. Built with React, TypeScript & Framer Motion.
-        </p>
-
-        <button 
-          onClick={scrollToTop}
-          className="w-10 h-10 rounded-full bg-surface border border-border flex items-center justify-center text-muted hover:text-foreground hover:border-gold/50 transition-colors"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp className="w-4 h-4" />
-        </button>
+        <div className="mt-10 pt-5 border-t border-white/30 flex justify-between gap-6 text-sm">
+          <p>&copy; {new Date().getFullYear()} Y. Sharath Chandra Reddy</p>
+          <button onClick={scrollToTop} className="underline underline-offset-4">Top</button>
+        </div>
       </div>
     </footer>
   );
