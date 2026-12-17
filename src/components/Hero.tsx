@@ -36,7 +36,6 @@ export default function Hero() {
           <div className="serif-italic flex flex-wrap gap-x-8 gap-y-3 md:justify-end">
             <a href="#projects">View Projects</a>
             <a href="#contact">Contact</a>
-            <a href="mailto:cherryreddy1th@gmail.com">Email</a>
           </div>
         </div>
       </div>

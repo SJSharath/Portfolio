@@ -3,8 +3,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 
-const CONTACT_EMAIL = "cherryreddy1th@gmail.com";
-
 const formSchema = z.object({
   name: z.string().trim().min(1, "Name is required").min(2, "Name must be at least 2 characters"),
   email: z.string().trim().min(1, "Email is required").email("Enter a valid email address"),
@@ -19,7 +17,6 @@ type SubmissionState =
 
 export default function Contact() {
   const [submissionState, setSubmissionState] = useState<SubmissionState>({ status: "idle" });
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const submissionInFlight = useRef(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -37,7 +34,7 @@ export default function Contact() {
       if (!accessKey) {
         setSubmissionState({
           status: "error",
-          message: "Email delivery is not configured on this site. Please email directly.",
+          message: "Email delivery is not configured on this site. Please try again later.",
         });
         return;
       }
@@ -81,7 +78,7 @@ export default function Contact() {
           });
           setSubmissionState({
             status: "error",
-            message: "Could not send email right now. Please try again or email directly.",
+            message: "Could not send message right now. Please try again in a moment.",
           });
           return;
         }
@@ -98,8 +95,8 @@ export default function Contact() {
         setSubmissionState({
           status: "error",
           message: controller.signal.aborted
-            ? "The request timed out. Please try again or email directly."
-            : "Could not send email right now. Please try again or email directly.",
+            ? "The request timed out. Please try again in a moment."
+            : "Could not send message right now. Please try again in a moment.",
         });
       } finally {
         window.clearTimeout(timeoutId);
@@ -118,19 +115,6 @@ export default function Contact() {
     setSubmissionState({ status: "idle" });
   };
 
-  const copyEmail = async () => {
-    try {
-      if (!navigator.clipboard?.writeText) {
-        throw new Error("Clipboard access is unavailable.");
-      }
-
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopyState("copied");
-    } catch {
-      setCopyState("error");
-    }
-  };
-
   const isBusy = form.formState.isSubmitting || submissionState.status === "sending";
 
   return (
@@ -143,7 +127,6 @@ export default function Contact() {
               Start a conversation.
             </h2>
             <div className="mt-8 space-y-3 text-sm">
-              <a className="serif-italic block" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
               <a className="serif-italic block" href="https://github.com/SJSharath" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a className="serif-italic block" href="https://www.linkedin.com/in/sharath-chandra-reddy-b4231a2a8/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </div>
@@ -257,33 +240,9 @@ export default function Contact() {
                     </button>
                   </>
                 ) : (
-                  <>
-                    <p>{submissionState.message}</p>
-                    <a className="serif-italic mt-2 inline-block" href={`mailto:${CONTACT_EMAIL}`}>
-                      Email me directly
-                    </a>
-                  </>
+                  <p>{submissionState.message}</p>
                 )}
               </div>
-            )}
-            <p className="border-t border-[#111111]/40 pt-4 text-sm">
-              Prefer email?{" "}
-              <a className="serif-italic" href={`mailto:${CONTACT_EMAIL}`}>
-                Write to me directly
-              </a>
-              {" · "}
-              <button
-                type="button"
-                onClick={copyEmail}
-                className="serif-italic underline underline-offset-[5px] decoration-[1.5px]"
-              >
-                {copyState === "copied" ? "Copied!" : "Copy email"}
-              </button>
-            </p>
-            {copyState === "error" && (
-              <p role="status" aria-live="polite" className="text-sm">
-                Copy is unavailable in this browser. Use the email link instead.
-              </p>
             )}
           </form>
         </div>

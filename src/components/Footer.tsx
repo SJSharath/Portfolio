@@ -9,9 +9,8 @@ export default function Footer() {
   return (
     <footer data-nav-theme="dark" className="bg-[#0F0F10] text-white py-10">
       <div className="editorial-container">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
           <strong>Y. Sharath Chandra Reddy</strong>
-          <a href="mailto:cherryreddy1th@gmail.com">Email</a>
           <a href="https://github.com/SJSharath" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/sharath-chandra-reddy-b4231a2a8/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
